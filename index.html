@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#101316">
+  <meta name="description" content="Discover ConveyerTilt, the factory automation sandbox for PC by IndustriaInc. Explore a working assembly floor, route conveyors and bring your own production line to life.">
+  <title>ConveyerTilt — A factory automation sandbox</title>
+  <link rel="icon" type="image/svg+xml" href="/conveyertilt/favicon.svg">
+  <script type="module" crossorigin src="/conveyertilt/assets/index-CVaIDK7g.js"></script>
+  <link rel="modulepreload" crossorigin href="/conveyertilt/assets/site-CMq5vbZV.js">
+  <link rel="stylesheet" crossorigin href="/conveyertilt/assets/site-DkPZEKhR.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <section class="showcase" aria-label="Interactive factory floor">
+    <figure class="factory-view">
+      <div class="stage">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="/conveyertilt/assets/floor-portrait.webp">
+          <img class="floor-image" src="/conveyertilt/assets/floor.webp" alt="A caged work light hangs over robot arms and a conveyor in a dark steel hall." width="1280" height="820" fetchpriority="high">
+        </picture>
+        <canvas id="factory" hidden aria-hidden="true"></canvas>
+      </div>
+      <figcaption class="sr-only">A work light swings slowly over the moving belt. Gears pass the robot arm into the press as the opposite side of the line falls into shadow. <span id="sim-state">Floor overview</span></figcaption>
+    </figure>
+    <div class="scene-dock">
+      <div class="sim-controls" role="group" aria-label="Factory controls" hidden>
+        <button id="motion" aria-label="Pause all animation" title="Pause all animation"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        <button id="speed" aria-label="Production speed, 1×. Change to 2×" title="Production speed, 1×. Change to 2×"><svg aria-hidden="true"><use href="#speed-icon"/></svg></button>
+        <button id="rotate-view" aria-label="Rotate factory view by 90 degrees" title="Rotate factory view"><svg aria-hidden="true"><use href="#rotate"/></svg></button>
+        <button id="inspect" aria-label="Inspect the robot arm" title="Inspect the robot arm"><svg aria-hidden="true"><use href="#inspect-icon"/></svg></button>
+      </div>
+      <a class="scroll-cue" href="#site-navigation" aria-label="Continue to game information" title="Game information"><svg aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+    <span class="sr-only" id="announcement" role="status"></span>
+  </section>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 8h15l1 12H3.5zM8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></symbol>
+    <symbol id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="pc" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="13" rx="1.5"/><path d="M12 17.5v3m-4 0h8"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.1"/><path d="M5.5 20v-1.6a6.5 6.5 0 0 1 13 0V20z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 10 7-10 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M4 10c1.7-3 10.2-4.7 14.7-.7 5.3 5.1-4.9 9.4-11.2 6.5M4 5.8V10h4.2"/></symbol>
+    <symbol id="speed-icon" viewBox="0 0 24 24"><path d="M3.3 17.8a9.1 9.1 0 1 1 17.4 0zM12 14l4-5M6.5 10.5l1 .7M12 6.4V8"/></symbol>
+    <symbol id="inspect-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.7 4.7M7.8 10.5h5.4M10.5 7.8v5.4"/></symbol>
+
+
+
+  </svg>
+  <header class="masthead" id="site-navigation" tabindex="-1">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/conveyertilt/" aria-label="ConveyerTilt home"><svg viewBox="0 0 96 72" aria-hidden="true"><use href="/conveyertilt/mark.svg#conveyertilt-mark"/></svg><span>Conveyer<wbr>Tilt</span></a>
+      <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#systems">Systems</a><a href="#faq">FAQ</a></nav>
+      <div class="header-actions">
+        <div class="theme-control" hidden>
+          <svg aria-hidden="true"><use href="#theme-icon"/></svg>
+          <select id="theme" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark" selected>Dark</option></select>
+          <svg aria-hidden="true" class="chevron"><use href="#down"/></svg>
+        </div>
+        <a class="button header-buy" href="#get-the-game">Get the game</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="game-intro" id="overview" aria-labelledby="hero-title">
+      <div class="wrap intro-layout">
+        <div>
+          <h1 id="hero-title">Conveyer<wbr>Tilt</h1>
+        </div>
+        <div>
+          <p class="intro">Build a factory to keep planet SB-S01 alive. Lay conveyors, position robot arms and tune the timing of each machine.</p>
+          <div class="game-meta"><span><svg aria-hidden="true"><use href="#pc"/></svg>Windows PC</span><i aria-hidden="true"></i><span><svg aria-hidden="true"><use href="#person"/></svg>Single-player</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="systems" id="systems" aria-labelledby="systems-title">
+      <div class="wrap">
+        <div class="section-intro"><h2 id="systems-title">Inside the factory</h2></div>
+        <div class="systems-grid">
+          <article class="system-card">
+            <div class="model-plate"><img src="/conveyertilt/assets/transport.webp" width="720" height="400" loading="lazy" decoding="async" alt="Two shipping crates on a row of steel conveyor rollers."></div>
+            <div class="card-copy"><h3>Conveyor networks</h3><p>Route materials across the floor. A well-placed turn keeps every station supplied.</p></div>
+          </article>
+          <article class="system-card">
+            <div class="model-plate"><img src="/conveyertilt/assets/assembly.webp" width="720" height="400" loading="lazy" decoding="async" alt="An orange six-joint robot arm with its gripper extended."></div>
+            <div class="card-copy"><h3>Robotic assembly</h3><p>Give each arm a reach, a rhythm, and a job. Time each handoff to meet the next crate.</p></div>
+          </article>
+          <article class="system-card">
+            <div class="model-plate"><img src="/conveyertilt/assets/processing.webp" width="720" height="400" loading="lazy" decoding="async" alt="A metal feed hopper mounted above an enclosed processing machine."></div>
+            <div class="card-copy"><h3>Processing stations</h3><p>Feed raw stock into hoppers and balance machine cycles to keep finished parts moving.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="purchase" id="get-the-game" aria-labelledby="purchase-title"><div class="wrap purchase-grid">
+      <div><h2 id="purchase-title">Get Conveyer<wbr>Tilt</h2><p>Digital edition for Windows PC.</p></div>
+      <div class="edition"><div class="edition-head"><h3>Standard edition</h3><strong>€9.99</strong></div><p>Complete single-player game</p>
+        <a class="button primary" href="/conveyertilt/checkout/"><svg aria-hidden="true"><use href="#bag"/></svg>Buy now</a>
+      </div>
+    </div></section>
+    <section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><div><h2 id="faq-title">FAQ</h2></div>
+      <div class="questions">
+        <details><summary>What kind of game is ConveyerTilt?</summary><p>A single-player factory automation sandbox. Lay conveyors, position robot arms, and tune processing stations to turn raw inputs into finished components.</p></details>
+        <details><summary>How do I control the factory preview?</summary><p>Use the controls at the bottom of the factory floor to pause the machinery and swinging light, change speed, turn to another side of the line, or inspect a machine. Each control works with a keyboard. Reduced-motion preferences start the floor paused.</p></details>
+        <details><summary>Can I explore without 3D graphics?</summary><p>Yes. The same factory appears as a still image, with descriptions of its machines and production systems. You can browse the shop and review your order without scripts or WebGL.</p></details>
+      </div>
+    </div></section>
+  </main>
+    <footer>
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#overview"><svg viewBox="0 0 96 72" aria-hidden="true"><use href="/conveyertilt/mark.svg#conveyertilt-mark"/></svg><span>Conveyer<wbr>Tilt</span></a>
+      <p>A factory automation game by IndustriaInc.</p>
+      <a href="https://kenney.nl/assets/factory-kit">Factory models by Kenney</a>
+    </div>
+    <nav class="wrap footer-nav" aria-label="Shop information">
+      <a href="/conveyertilt/about-us/">About Us</a>
+      <a href="/conveyertilt/contact/">Contact</a>
+      <a href="/conveyertilt/checkout/">Checkout</a>
+      <a href="/conveyertilt/media-credits/">Copyright</a>
+      <a href="/conveyertilt/software-licence/">Software Licence</a>
+      <a href="/conveyertilt/privacy-policy/">Privacy Policy</a>
+      <a href="/conveyertilt/accessibility-statement/">Accessibility Statement</a>
+      <a href="/conveyertilt/impressum/">Impressum</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
