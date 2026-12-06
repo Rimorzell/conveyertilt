@@ -8,9 +8,9 @@
   <meta name="description" content="Build a factory to save planet SB-S01 in ConveyerTilt, a factory simulator by solo developer IndustriaInc in Vienna. Available as a €9.99 digital download.">
   <title>ConveyerTilt — A factory simulator</title>
   <link rel="icon" type="image/svg+xml" href="/conveyertilt/favicon.svg">
-  <script type="module" crossorigin src="/conveyertilt/assets/index-BbVFOAu5.js"></script>
-  <link rel="modulepreload" crossorigin href="/conveyertilt/assets/site-rMy3UpSZ.js">
-  <link rel="stylesheet" crossorigin href="/conveyertilt/assets/site-Cy-7gIPk.css">
+  <script type="module" crossorigin src="/conveyertilt/assets/index-DFVPrL4L.js"></script>
+  <link rel="modulepreload" crossorigin href="/conveyertilt/assets/site-C3av2jSG.js">
+  <link rel="stylesheet" crossorigin href="/conveyertilt/assets/site-ZKA5_j4L.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,8 +22,14 @@
           <img class="floor-image" src="/conveyertilt/assets/floor.webp" alt="A caged work light hangs over robot arms and a conveyor in a dark steel hall." width="1280" height="820" fetchpriority="high">
         </picture>
         <canvas id="factory" hidden aria-hidden="true"></canvas>
+        <aside class="component-note" hidden aria-labelledby="component-name">
+          <small id="component-code"></small>
+          <strong id="component-name"></strong>
+          <p id="component-detail"></p>
+          <button type="button" aria-label="Close component information"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </aside>
       </div>
-      <figcaption class="sr-only">A work light swings slowly over the moving belt. Gears pass the robot arm into the press as the opposite side of the line falls into shadow. <span id="sim-state">Floor overview</span></figcaption>
+      <figcaption class="sr-only">A work light swings slowly over the moving belt. Gears and crates travel past the robot arm and packing press as the opposite side of the line falls into shadow. <span id="sim-state">Floor overview</span></figcaption>
     </figure>
     <div class="scene-dock">
       <div class="sim-controls" role="group" aria-label="Factory controls" hidden>
@@ -31,6 +37,10 @@
         <button id="speed" aria-label="Production speed, 1×. Change to 2×" title="Production speed, 1×. Change to 2×"><svg aria-hidden="true"><use href="#speed-icon"/></svg></button>
         <button id="rotate-view" aria-label="Rotate factory view by 90 degrees" title="Rotate factory view"><svg aria-hidden="true"><use href="#rotate"/></svg></button>
         <button id="inspect" aria-label="Inspect the robot arm" title="Inspect the robot arm"><svg aria-hidden="true"><use href="#inspect-icon"/></svg></button>
+        <label class="component-picker" hidden title="Component information">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v6m0-11v2"/></svg>
+          <select aria-label="Component information" aria-describedby="component-detail"><option value="">Component information</option></select>
+        </label>
       </div>
       <a class="scroll-cue" href="#site-navigation" aria-label="Continue to game information" title="Game information"><svg aria-hidden="true"><use href="#down"/></svg></a>
     </div>
